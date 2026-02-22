@@ -45,7 +45,7 @@ class FetchCleanText {
       throw new Error(`Direct fetch failed and WEB_SCRAPING_TOKEN is not set — cannot scrape ${url}`);
     }
     console.log(`fetchCleanText: falling back to scraping for ${url}`);
-    const scrapingUrl = `https://api.crawlbase.com/?token=${webScrapingToken}&url=${url}`;
+    const scrapingUrl = `https://api.crawlbase.com/?token=${webScrapingToken}&url=${encodeURIComponent(url)}`;
     const scrapingRes = await fetch(scrapingUrl);
     if (!scrapingRes.ok) {
       throw new Error(`Scraping also failed for ${url}: ${scrapingRes.status} ${scrapingRes.statusText}`);

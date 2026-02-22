@@ -8,7 +8,15 @@ import {
   createTimelineItem,
   type TestUser,
 } from "./helpers/factories.ts";
-import { stubCoverLetter, stubDeepgram, stubLinkedinIntro, stubQuestionParser, stubQuestionScoring, stubReplyEmail } from "./helpers/mocks.ts";
+import {
+  stubCoverLetter,
+  stubDeepgram,
+  stubLinkedinIntro,
+  stubQuestionParser,
+  stubQuestionScoring,
+  stubReplyEmail,
+  stubTriggerTask,
+} from "./helpers/mocks.ts";
 import { TimelineType } from "../types/TimelineItem.ts";
 
 let baseUrl: string;
@@ -216,6 +224,7 @@ integrationTest("timeline-items: POST /analyse-interview creates an INTERVIEW_AN
   const deepgramStub = stubDeepgram();
   const parserStub = stubQuestionParser();
   const scoringStub = stubQuestionScoring();
+  const triggerStub = stubTriggerTask();
   try {
     // Upload a fake audio file
     const audioPath = `${testUser.user.id}/test-interview.mp3`;
@@ -236,6 +245,7 @@ integrationTest("timeline-items: POST /analyse-interview creates an INTERVIEW_AN
     deepgramStub.restore();
     parserStub.restore();
     scoringStub.restore();
+    triggerStub.restore();
     await teardown();
   }
 });

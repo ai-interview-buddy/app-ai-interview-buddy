@@ -64,7 +64,7 @@ const agent = new Agent({
   },
   outputType: PositionExtractSchema,
   instructions: prompt,
-  tools: [webSearchTool(), fetchCleanText],
+  tools: [webSearchTool(), FetchCleanText.asTool()],
 });
 
 class PositionExtractorAgent {

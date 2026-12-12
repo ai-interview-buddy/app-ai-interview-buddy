@@ -39,7 +39,7 @@ export type BasicPositionExtract = z.infer<typeof BasicPositionExtractSchema>;
 
 const agent = new Agent({
   name: "Basic Position Extractor",
-  model: "gpt-5-mini",
+  model: "gpt-5.4-mini",
   outputType: BasicPositionExtractSchema,
   instructions: prompt,
   tools: [],

@@ -70,7 +70,7 @@ export async function scoreQuestion(questionNumber: number, utterances: Question
   const content = userMessage(input);
 
   const response = await client.responses.parse({
-    model: "gpt-5-mini",
+    model: "gpt-5.4-mini",
     instructions: prompt,
     input: [{ role: "user", content: content }],
     text: {
@@ -78,7 +78,7 @@ export async function scoreQuestion(questionNumber: number, utterances: Question
       verbosity: "low",
     },
     reasoning: {
-      effort: "minimal",
+      effort: "low",
     },
   });
 

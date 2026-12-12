@@ -7,6 +7,10 @@ import { ServiceResponse } from "../types/ServiceResponse.ts";
 import { genericError } from "../utils/error.utils.ts";
 const deepgramApiKey = Deno.env.get("DEEPGRAM_API_KEY");
 
+if (!deepgramApiKey) {
+  throw new Error("DEEPGRAM_API_KEY environment variable is not set");
+}
+
 const deepgramSTT = {
   model: "nova-3",
   detect_language: true,

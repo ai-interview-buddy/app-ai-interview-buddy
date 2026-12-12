@@ -61,7 +61,8 @@ jobs:
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Pinned to the CLI in package-lock.json: v3+ rejects the [inbucket] section of supabase/config.toml
+          version: 2.31.8
 
       - name: Start Supabase
         run: supabase start
@@ -112,7 +113,8 @@ jobs:
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Pinned to the CLI in package-lock.json: v3+ rejects the [inbucket] section of supabase/config.toml
+          version: 2.31.8
 
       - name: Start Supabase
         run: supabase start

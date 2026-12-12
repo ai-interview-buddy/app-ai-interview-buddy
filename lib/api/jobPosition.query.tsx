@@ -16,11 +16,21 @@ import {
   updateJobPosition,
 } from "./jobPosition.fetch";
 
+const PROCESSING_POLL_INTERVAL_MS = 5000;
+// Stop polling a record whose background enrichment has not moved for this long (e.g. the task was never queued)
+const PROCESSING_POLL_MAX_AGE_MS = 1000 * 60 * 10;
+
+const isBeingEnriched = (position?: JobPosition): boolean => {
+  if (position?.processingStatus !== "PENDING" && position?.processingStatus !== "PROCESSING") return false;
+  return Date.now() - new Date(position.updatedAt).getTime() < PROCESSING_POLL_MAX_AGE_MS;
+};
+
 export const useJobPositions = (token?: string) => {
   return useQuery<JobPosition[]>({
     queryKey: ["job-positions"],
     enabled: !!token,
     staleTime: 1000 * 60 * 5,
+    refetchInterval: (query) => (query.state.data?.some(isBeingEnriched) ? PROCESSING_POLL_INTERVAL_MS : false),
     queryFn: () => fetchJobPositions(token!),
   });
 };
@@ -34,7 +44,8 @@ export const useJobPosition = (
     queryKey: ["job-position", id],
     enabled: !!token && !!id,
     staleTime: 1000 * 60 * 5,
-    refetchInterval: options?.refetchInterval ?? false,
+    refetchInterval:
+      options?.refetchInterval ?? ((query) => (isBeingEnriched(query.state.data) ? PROCESSING_POLL_INTERVAL_MS : false)),
     queryFn: () => fetchJobPosition(token!, id!),
   });
 };
